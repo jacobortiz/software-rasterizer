@@ -323,7 +323,7 @@ Vec3 transform(const Mat4& m, const Vec3& v) {
 
 Mat4 projection(float d) {
     Mat4 result = identity();
-    result.m[2][3] = 1 - result.m[2][2] / d;
+    result.m[3][2] = -1.0f / d;
     return result;
 }
 
@@ -349,7 +349,7 @@ float shade_corner(const Mat4& rotation, const Vec3& normal, const Vec3& light) 
 const float camera_distance = 2.0f;
 
 int main() {
-    const int width = 800, height = 600;
+    const int width = 800, height = 800;
     const Color white{ 255, 255, 255 };
     Framebuffer fb(width, height);
     fb.clear({ 20, 20, 30 });
@@ -369,13 +369,6 @@ int main() {
     }
     else {
         std::cout << "loaded texture\n";
-    }
-
-    for (const Vec3& v : model.vertices) {
-        // convert x, y to pixel coordinates
-        const int x = static_cast<int>((v.x + 1) * (width - 1) / 2.0f);
-        const int y = static_cast<int>((v.y + 1) * (height - 1) / 2.0f);
-        fb.set_pixel(x, y, { 255, 255, 255 });
     }
 
     const Vec3 light{ 0.0f, 0.0f, 1.0f };
