@@ -1,0 +1,17 @@
+# Build output
+build/
+out/
+
+# Visual Studio
+.vs/
+*.user
+CMakeUserPresets.json
+
+# Program output (render.png is kept for the README)
+output.bmp
+
+# Stray binaries from compiling by hand
+*.exe
+main.obj
+*.pdb
+*.ilk
